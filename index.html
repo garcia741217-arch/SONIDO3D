@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Sonido Profesional – Música Viva, Karaoke, Luz y Sonido</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --neon-blue: #00cfff;
+      --neon-green: #39ff14;
+      --neon-yellow: #ffe600;
+      --neon-red: #ff2244;
+      --gold: #f5c842;
+      --dark: #060a10;
+      --dark2: #0a1020;
+      --card-bg: rgba(0,10,30,0.82);
+      --white: #f0f4ff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px 60px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,160,255,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(57,255,20,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,34,68,0.10) 0%, transparent 55%),
+        linear-gradient(180deg, #060a10 0%, #0a1525 60%, #060a10 100%);
+      z-index: 0;
+    }
+
+    /* equalizer bars bg */
+    .eq-bars {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: 3px; height: 220px; z-index: 0; opacity: 0.18;
+    }
+    .eq-bars span {
+      width: 14px; border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, var(--neon-green), var(--neon-blue));
+      animation: eqBounce var(--d, 0.9s) ease-in-out infinite alternate;
+    }
+    @keyframes eqBounce {
+      from { height: 20%; }
+      to   { height: 100%; }
+    }
+
+    /* spinning ring */
+    .ring {
+      position: absolute;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      background: conic-gradient(from 0deg, var(--neon-blue), var(--neon-green), var(--neon-yellow), var(--neon-red), var(--neon-blue)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      animation: spin 6s linear infinite;
+      opacity: 0.5;
+      z-index: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+    .badge-top {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+      color: #000;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      padding: 5px 18px;
+      border-radius: 30px;
+      margin-bottom: 18px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .hero-logo-3d {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(5rem, 20vw, 9rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -4px;
+      background: linear-gradient(135deg, #fff 20%, var(--neon-blue) 55%, #fff 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(0,207,255,0.7)) drop-shadow(0 0 40px rgba(0,207,255,0.3));
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-subtitle {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      letter-spacing: 4px;
+      color: var(--neon-blue);
+      text-shadow: 0 0 12px var(--neon-blue);
+      margin-top: 4px;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .hero-tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin: 22px 0 32px;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+    .hero-tags span {
+      border: 1.5px solid;
+      border-radius: 30px;
+      padding: 6px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .tag-blue  { border-color: var(--neon-blue);   color: var(--neon-blue);   text-shadow: 0 0 8px var(--neon-blue); }
+    .tag-green { border-color: var(--neon-green);  color: var(--neon-green);  text-shadow: 0 0 8px var(--neon-green); }
+    .tag-gold  { border-color: var(--gold);        color: var(--gold);        text-shadow: 0 0 8px var(--gold); }
+    .tag-red   { border-color: var(--neon-red);    color: var(--neon-red);    text-shadow: 0 0 8px var(--neon-red); }
+
+    /* CTA buttons */
+    .cta-row {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+      animation: fadeUp 0.8s 0.8s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 32px;
+      border-radius: 50px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.04); }
+
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+      box-shadow: 0 0 22px rgba(37,211,102,0.55);
+    }
+    .btn-wa:hover { box-shadow: 0 0 38px rgba(37,211,102,0.8); }
+
+    .btn-call {
+      background: transparent;
+      border: 2px solid var(--neon-blue);
+      color: var(--neon-blue);
+      box-shadow: 0 0 16px rgba(0,207,255,0.3);
+    }
+    .btn-call:hover { background: rgba(0,207,255,0.1); box-shadow: 0 0 30px rgba(0,207,255,0.55); }
+
+    /* phones strip */
+    .phones-strip {
+      background: rgba(0,0,0,0.55);
+      border-top: 1.5px solid rgba(0,207,255,0.25);
+      border-bottom: 1.5px solid rgba(0,207,255,0.25);
+      padding: 14px 20px;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 10px var(--neon-yellow);
+    }
+    .phones-strip .sep { opacity: 0.4; }
+
+    /* ─── SECTION TITLES ─── */
+    section { padding: 70px 20px; }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      letter-spacing: 5px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .section-title span { color: var(--neon-blue); }
+    .divider {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+      margin: 0 auto 50px;
+      border-radius: 2px;
+    }
+
+    /* ─── SERVICES ─── */
+    .services { background: var(--dark2); }
+    .services-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,207,255,0.2);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(0,207,255,0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 30px rgba(0,207,255,0.25);
+    }
+    .service-icon { font-size: 2.8rem; margin-bottom: 16px; }
+    .service-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--neon-blue);
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.95rem; opacity: 0.75; line-height: 1.5; }
+
+    /* ─── GALLERY ─── */
+    .gallery { background: var(--dark); }
+    .gallery-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--dark2);
+      border: 1px solid rgba(0,207,255,0.15);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+      filter: brightness(0.85) saturate(1.2);
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-item .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,10,30,0.85) 100%);
+      display: flex; align-items: flex-end;
+      padding: 18px;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .overlay span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--neon-blue);
+    }
+
+    /* placeholder gallery cards */
+    .gal-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #0a1525, #0d2040);
+    }
+    .gal-placeholder p {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.9rem; letter-spacing: 2px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 10px;
+    }
+
+    /* ─── WHY US ─── */
+    .why { background: var(--dark2); }
+    .why-grid {
+      max-width: 900px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 28px;
+      text-align: center;
+    }
+    .why-item .num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--neon-green);
+      text-shadow: 0 0 18px var(--neon-green);
+      line-height: 1;
+    }
+    .why-item h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin: 8px 0 5px;
+      color: var(--white);
+    }
+    .why-item p { font-size: 0.9rem; opacity: 0.6; }
+
+    /* ─── CONTACT / CTA ─── */
+    .contact {
+      background: var(--dark);
+      text-align: center;
+    }
+    .contact-box {
+      max-width: 680px; margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid rgba(0,207,255,0.3);
+      border-radius: 20px;
+      padding: 50px 36px;
+      box-shadow: 0 0 60px rgba(0,207,255,0.1);
+    }
+    .contact-box p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+    .contact-phones {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 10px var(--neon-yellow);
+      margin: 18px 0 28px;
+      letter-spacing: 1px;
+    }
+    .contact-phones div { margin: 6px 0; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #03060e;
+      border-top: 1px solid rgba(0,207,255,0.15);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.55;
+      letter-spacing: 1px;
+    }
+
+    /* Animations */
+    @keyframes fadeUp   { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px);} to { opacity: 1; transform: translateY(0); } }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 36px;
+      background: rgba(6,10,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,207,255,0.15);
+    }
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900; font-size: 1.3rem;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--neon-blue); }
+
+    /* WA floating */
+    .wa-float {
+      position: fixed; bottom: 26px; right: 26px; z-index: 200;
+      width: 60px; height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 28px rgba(37,211,102,0.6);
+      text-decoration: none;
+      animation: waPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 0 20px rgba(37,211,102,0.5); }
+      50%      { box-shadow: 0 0 40px rgba(37,211,102,0.9); }
+    }
+    .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+
+    @media(max-width:600px){
+      nav { padding: 12px 16px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.75rem; }
+      .ring { width: 300px; height: 300px; }
+      .contact-box { padding: 32px 18px; }
+    }
+
+    /* ─── MUSIC PLAYER ─── */
+    .player-section {
+      background: var(--dark2);
+      padding: 70px 20px;
+    }
+    .player-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid rgba(0,207,255,0.3);
+      border-radius: 20px;
+      padding: 36px 30px 28px;
+      box-shadow: 0 0 50px rgba(0,207,255,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .player-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,207,255,0.07), transparent 70%);
+      pointer-events: none;
+    }
+
+    .player-title-row {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 22px;
+    }
+    .player-disc {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: conic-gradient(var(--neon-blue), var(--neon-green), var(--neon-yellow), var(--neon-red), var(--neon-blue));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      animation: spin 4s linear infinite paused;
+      flex-shrink: 0;
+    }
+    .player-disc.playing { animation-play-state: running; }
+    .player-info { flex: 1; }
+    .player-info .track-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      color: var(--neon-blue);
+      text-shadow: 0 0 8px var(--neon-blue);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .player-info .track-sub {
+      font-size: 0.82rem; opacity: 0.5; letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed rgba(0,207,255,0.35);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--neon-blue);
+      background: rgba(0,207,255,0.06);
+    }
+    .upload-zone input[type=file] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .upload-zone p {
+      font-size: 0.9rem; opacity: 0.6; letter-spacing: 1px;
+      pointer-events: none;
+    }
+    .upload-zone span { font-size: 1.8rem; display: block; margin-bottom: 6px; pointer-events: none; }
+
+    /* Playlist */
+    .playlist {
+      list-style: none;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--neon-blue) transparent;
+    }
+    .playlist::-webkit-scrollbar { width: 4px; }
+    .playlist::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 2px; }
+    .playlist li {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: background 0.15s;
+      color: rgba(240,244,255,0.75);
+    }
+    .playlist li:hover { background: rgba(0,207,255,0.08); }
+    .playlist li.active {
+      background: rgba(0,207,255,0.14);
+      color: var(--neon-blue);
+      font-weight: 700;
+    }
+    .playlist li .pl-num { width: 20px; text-align: right; opacity: 0.4; font-size: 0.78rem; }
+    .playlist li .pl-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .playlist li .pl-dur { opacity: 0.45; font-size: 0.78rem; }
+    .playlist li .pl-del {
+      opacity: 0; font-size: 0.9rem; color: var(--neon-red);
+      transition: opacity 0.15s; cursor: pointer;
+    }
+    .playlist li:hover .pl-del { opacity: 1; }
+
+    /* Progress bar */
+    .progress-row {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .progress-time { font-size: 0.78rem; opacity: 0.55; font-family: 'Orbitron', sans-serif; min-width: 36px; }
+    .progress-bar {
+      flex: 1; height: 5px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.3s linear;
+      box-shadow: 0 0 8px var(--neon-blue);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      margin-bottom: 18px;
+    }
+    .ctrl-btn {
+      background: none; border: none; cursor: pointer;
+      color: rgba(240,244,255,0.65);
+      font-size: 1.3rem;
+      padding: 8px;
+      border-radius: 50%;
+      transition: color 0.2s, transform 0.15s;
+      line-height: 1;
+    }
+    .ctrl-btn:hover { color: var(--neon-blue); transform: scale(1.15); }
+    .ctrl-btn.play-btn {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--neon-blue), #0080cc);
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: 0 0 20px rgba(0,207,255,0.45);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ctrl-btn.play-btn:hover { box-shadow: 0 0 34px rgba(0,207,255,0.7); transform: scale(1.1); }
+
+    /* Volume */
+    .vol-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .vol-icon { font-size: 1rem; opacity: 0.6; }
+    .vol-slider {
+      flex: 1; -webkit-appearance: none; appearance: none;
+      height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; cursor: pointer;
+      outline: none;
+    }
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px; height: 14px;
+      background: var(--neon-blue);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--neon-blue);
+    }
+    .vol-pct { font-size: 0.75rem; opacity: 0.5; min-width: 32px; text-align: right; font-family: 'Orbitron', sans-serif; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">3D</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#reproductor">Música</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/5218361009191?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20evento%20con%203D%20Sonido%20Profesional" target="_blank" rel="noopener" title="Cotizar por WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 2.933C8.796 2.933 2.933 8.796 2.933 16c0 2.31.616 4.574 1.785 6.558L2.667 29.333l6.994-1.833A13.04 13.04 0 0016 29.067c7.204 0 13.067-5.863 13.067-13.067S23.204 2.933 16 2.933zm6.548 18.327c-.273.767-1.604 1.467-2.194 1.554-.555.082-1.252.115-2.016-.126-.465-.15-1.063-.35-1.827-.683-3.217-1.389-5.315-4.63-5.476-4.844-.16-.214-1.314-1.746-1.314-3.33 0-1.584.83-2.363 1.124-2.687.294-.323.64-.404.854-.404.213 0 .427.002.614.01.197.009.46-.075.72.549.267.643.904 2.224.983 2.384.08.16.133.347.026.56-.107.213-.16.347-.32.534-.16.187-.336.418-.48.56-.16.16-.327.333-.14.653.187.32.83 1.368 1.782 2.216 1.225 1.092 2.257 1.43 2.577 1.59.32.16.507.133.694-.08.187-.213.8-.933 1.014-1.253.213-.32.427-.267.72-.16.294.107 1.868.881 2.188 1.04.32.16.534.24.614.373.08.134.08.774-.193 1.54z"/>
+  </svg>
+</a>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:80px;">
+  <div class="hero-bg"></div>
+  <div class="ring"></div>
+
+  <!-- EQ bars -->
+  <div class="eq-bars" id="eqBars"></div>
+
+  <div class="hero-content">
+    <div class="badge-top">🎵 Aldama · Tamaulipas · México</div>
+    <div class="hero-logo-3d">3D</div>
+    <div class="hero-subtitle">Sonido Profesional</div>
+
+    <div class="hero-tags">
+      <span class="tag-blue">🎤 Música Viva</span>
+      <span class="tag-green">🎶 Karaoke</span>
+      <span class="tag-gold">💡 Luz</span>
+      <span class="tag-red">🔊 Sonido</span>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-wa"
+         href="https://wa.me/5218361009191?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20evento%20con%203D%20Sonido%20Profesional"
+         target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="#fff"><path d="M16 2.933C8.796 2.933 2.933 8.796 2.933 16c0 2.31.616 4.574 1.785 6.558L2.667 29.333l6.994-1.833A13.04 13.04 0 0016 29.067c7.204 0 13.067-5.863 13.067-13.067S23.204 2.933 16 2.933zm6.548 18.327c-.273.767-1.604 1.467-2.194 1.554-.555.082-1.252.115-2.016-.126-.465-.15-1.063-.35-1.827-.683-3.217-1.389-5.315-4.63-5.476-4.844-.16-.214-1.314-1.746-1.314-3.33 0-1.584.83-2.363 1.124-2.687.294-.323.64-.404.854-.404.213 0 .427.002.614.01.197.009.46-.075.72.549.267.643.904 2.224.983 2.384.08.16.133.347.026.56-.107.213-.16.347-.32.534-.16.187-.336.418-.48.56-.16.16-.327.333-.14.653.187.32.83 1.368 1.782 2.216 1.225 1.092 2.257 1.43 2.577 1.59.32.16.507.133.694-.08.187-.213.8-.933 1.014-1.253.213-.32.427-.267.72-.16.294.107 1.868.881 2.188 1.04.32.16.534.24.614.373.08.134.08.774-.193 1.54z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+      <a class="btn btn-call" href="tel:8361009191">
+        📞 836 100 9191
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PHONES STRIP -->
+<div class="phones-strip">
+  <span>📞 836 100 9191</span>
+  <span class="sep">|</span>
+  <span>📱 833 381 8631</span>
+  <span class="sep">|</span>
+  <span>🎉 PARA TODO EVENTO SOCIAL</span>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <h2 class="section-title reveal">NUESTROS <span>SERVICIOS</span></h2>
+  <div class="divider reveal"></div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🎤</div>
+      <h3>Música en Vivo</h3>
+      <p>Artistas y bandas profesionales para animar tu evento con lo mejor de la música en vivo.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎶</div>
+      <h3>Karaoke</h3>
+      <p>Sistema de karaoke profesional con catálogo amplio. ¡Haz que tus invitados sean las estrellas de la noche!</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💡</div>
+      <h3>Show de Luces</h3>
+      <p>Efectos de iluminación espectaculares: lasers, LEDs, strobes y más. Transformamos cualquier espacio.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔊</div>
+      <h3>Sonido Profesional</h3>
+      <p>Equipos de audio de alta potencia y calidad. Cobertura perfecta para eventos de cualquier tamaño.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎉</div>
+      <h3>Eventos Sociales</h3>
+      <p>Bodas, XV años, graduaciones, cumpleaños, fiestas corporativas… lo que imagines, lo hacemos realidad.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎛️</div>
+      <h3>DJ Profesional</h3>
+      <p>DJs con experiencia y equipamiento de última generación para mantener la pista encendida toda la noche.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <h2 class="section-title reveal">NUESTRA <span>GALERÍA</span></h2>
+  <div class="divider reveal"></div>
+  <div class="gallery-grid">
+
+    <div class="gallery-item reveal">
+      <div class="gal-placeholder">🎤<p>MÚSICA EN VIVO</p></div>
+      <div class="overlay"><span>🎤 Show en Vivo</span></div>
+    </div>
+
+    <div class="gallery-item reveal" style="grid-row: span 2;">
+      <div class="gal-placeholder" style="height:100%;">💡<p>LUZ Y EFECTOS</p></div>
+      <div class="overlay"><span>💡 Show de Luces</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gal-placeholder">🎶<p>KARAOKE NIGHT</p></div>
+      <div class="overlay"><span>🎶 Karaoke</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gal-placeholder">💍<p>BODAS</p></div>
+      <div class="overlay"><span>💍 Bodas</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gal-placeholder">🎂<p>XV AÑOS</p></div>
+      <div class="overlay"><span>🎂 XV Años</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gal-placeholder">🎊<p>FIESTAS</p></div>
+      <div class="overlay"><span>🎊 Fiestas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC PLAYER -->
+<section class="player-section" id="reproductor">
+  <h2 class="section-title reveal">🎵 REPRODUCTOR <span>DE MÚSICA</span></h2>
+  <div class="divider reveal"></div>
+  <div class="player-wrap reveal">
+
+    <!-- Header del player -->
+    <div class="player-title-row">
+      <div class="player-disc" id="disc">🎵</div>
+      <div class="player-info">
+        <div class="track-name" id="trackName">Sube tu música</div>
+        <div class="track-sub" id="trackSub">Arrastra o selecciona archivos MP3, WAV, OGG…</div>
+      </div>
+    </div>
+
+    <!-- Zona de carga -->
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept="audio/*" multiple />
+      <span>🎶</span>
+      <p>Arrastra tus canciones aquí o toca para seleccionar</p>
+    </div>
+
+    <!-- Playlist -->
+    <ul class="playlist" id="playlist"></ul>
+
+    <!-- Barra de progreso -->
+    <div class="progress-row">
+      <span class="progress-time" id="currentTime">0:00</span>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-time" id="duration">0:00</span>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls">
+      <button class="ctrl-btn" id="btnShuffle" title="Aleatorio">🔀</button>
+      <button class="ctrl-btn" id="btnPrev" title="Anterior">⏮</button>
+      <button class="ctrl-btn play-btn" id="btnPlay" title="Play/Pause">▶</button>
+      <button class="ctrl-btn" id="btnNext" title="Siguiente">⏭</button>
+      <button class="ctrl-btn" id="btnRepeat" title="Repetir">🔁</button>
+    </div>
+
+    <!-- Volumen -->
+    <div class="vol-row">
+      <span class="vol-icon">🔈</span>
+      <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="80"/>
+      <span class="vol-pct" id="volPct">80%</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <h2 class="section-title reveal">¿POR QUÉ <span>ELEGIRNOS?</span></h2>
+  <div class="divider reveal"></div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="num">+10</div>
+      <h4>Años de Experiencia</h4>
+      <p>Más de una década animando los mejores eventos de la región.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="num">500+</div>
+      <h4>Eventos Realizados</h4>
+      <p>Cientos de clientes satisfechos que confían en nuestro servicio.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="num">3D</div>
+      <h4>Sonido Profesional</h4>
+      <p>Equipo de alta gama para una experiencia de audio inigualable.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="num">24/7</div>
+      <h4>Atención</h4>
+      <p>Estamos disponibles para atender tu cotización en cualquier momento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <h2 class="section-title reveal">¡COTIZA TU <span>EVENTO</span>!</h2>
+  <div class="divider reveal"></div>
+  <div class="contact-box reveal">
+    <p>¿Tienes un evento especial en puerta? No dejes que falte la música, la luz y el sonido perfecto.<br>Contáctanos ahora mismo y recibe tu cotización sin costo.</p>
+    <div class="contact-phones">
+      <div>📞 836 100 9191</div>
+      <div>📱 833 381 8631</div>
+    </div>
+    <div class="cta-row" style="justify-content:center;">
+      <a class="btn btn-wa"
+         href="https://wa.me/5218361009191?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20evento%20con%203D%20Sonido%20Profesional"
+         target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="#fff"><path d="M16 2.933C8.796 2.933 2.933 8.796 2.933 16c0 2.31.616 4.574 1.785 6.558L2.667 29.333l6.994-1.833A13.04 13.04 0 0016 29.067c7.204 0 13.067-5.863 13.067-13.067S23.204 2.933 16 2.933zm6.548 18.327c-.273.767-1.604 1.467-2.194 1.554-.555.082-1.252.115-2.016-.126-.465-.15-1.063-.35-1.827-.683-3.217-1.389-5.315-4.63-5.476-4.844-.16-.214-1.314-1.746-1.314-3.33 0-1.584.83-2.363 1.124-2.687.294-.323.64-.404.854-.404.213 0 .427.002.614.01.197.009.46-.075.72.549.267.643.904 2.224.983 2.384.08.16.133.347.026.56-.107.213-.16.347-.32.534-.16.187-.336.418-.48.56-.16.16-.327.333-.14.653.187.32.83 1.368 1.782 2.216 1.225 1.092 2.257 1.43 2.577 1.59.32.16.507.133.694-.08.187-.213.8-.933 1.014-1.253.213-.32.427-.267.72-.16.294.107 1.868.881 2.188 1.04.32.16.534.24.614.373.08.134.08.774-.193 1.54z"/></svg>
+        WhatsApp – Cotizar Ahora
+      </a>
+      <a class="btn btn-call" href="tel:8333818631">
+        📞 833 381 8631
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 3D Sonido Profesional · Aldama, Tamaulipas · Música Viva · Karaoke · Luz y Sonido
+</footer>
+
+<script>
+  // Equalizer bars
+  const eq = document.getElementById('eqBars');
+  const colors = ['#00cfff','#39ff14','#ffe600','#ff2244','#00cfff','#39ff14'];
+  for(let i=0;i<40;i++){
+    const s=document.createElement('span');
+    s.style.setProperty('--d', (0.5+Math.random()*1.2)+'s');
+    s.style.height = (20+Math.random()*80)+'%';
+    s.style.background = `linear-gradient(180deg, ${colors[i%colors.length]}, var(--neon-blue))`;
+    eq.appendChild(s);
+  }
+
+  // ─── MUSIC PLAYER ───
+  const audio = new Audio();
+  let playlist = [];
+  let currentIdx = -1;
+  let isPlaying = false;
+  let shuffle = false;
+  let repeat = false;
+
+  const fileInput   = document.getElementById('fileInput');
+  const uploadZone  = document.getElementById('uploadZone');
+  const plEl        = document.getElementById('playlist');
+  const btnPlay     = document.getElementById('btnPlay');
+  const btnPrev     = document.getElementById('btnPrev');
+  const btnNext     = document.getElementById('btnNext');
+  const btnShuffle  = document.getElementById('btnShuffle');
+  const btnRepeat   = document.getElementById('btnRepeat');
+  const progressFill= document.getElementById('progressFill');
+  const progressBar = document.getElementById('progressBar');
+  const currentTimeEl=document.getElementById('currentTime');
+  const durationEl  = document.getElementById('duration');
+  const trackName   = document.getElementById('trackName');
+  const trackSub    = document.getElementById('trackSub');
+  const disc        = document.getElementById('disc');
+  const volSlider   = document.getElementById('volSlider');
+  const volPct      = document.getElementById('volPct');
+
+  function fmt(s){ const m=Math.floor(s/60); const ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss; }
+
+  function loadTrack(idx){
+    if(!playlist.length) return;
+    currentIdx = idx;
+    const t = playlist[idx];
+    audio.src = t.url;
+    audio.load();
+    trackName.textContent = t.name;
+    trackSub.textContent  = '🎵 Reproduciendo…';
+    updatePlaylistUI();
+  }
+
+  function play(){ audio.play(); isPlaying=true; btnPlay.textContent='⏸'; disc.classList.add('playing'); }
+  function pause(){ audio.pause(); isPlaying=false; btnPlay.textContent='▶'; disc.classList.remove('playing'); }
+
+  function playIdx(idx){ loadTrack(idx); play(); }
+
+  btnPlay.addEventListener('click',()=>{ if(!playlist.length) return; if(currentIdx<0){playIdx(0);}else{ isPlaying?pause():play(); } });
+  btnPrev.addEventListener('click',()=>{ if(!playlist.length) return; playIdx((currentIdx-1+playlist.length)%playlist.length); });
+  btnNext.addEventListener('click',()=>{ nextTrack(); });
+  btnShuffle.addEventListener('click',()=>{ shuffle=!shuffle; btnShuffle.style.color=shuffle?'var(--neon-green)':''; });
+  btnRepeat.addEventListener('click',()=>{ repeat=!repeat; btnRepeat.style.color=repeat?'var(--neon-blue)':''; });
+
+  function nextTrack(){
+    if(!playlist.length) return;
+    if(repeat){ audio.currentTime=0; play(); return; }
+    if(shuffle){ playIdx(Math.floor(Math.random()*playlist.length)); }
+    else { playIdx((currentIdx+1)%playlist.length); }
+  }
+
+  audio.addEventListener('ended', nextTrack);
+  audio.addEventListener('timeupdate',()=>{
+    if(!audio.duration) return;
+    const pct = (audio.currentTime/audio.duration)*100;
+    progressFill.style.width = pct+'%';
+    currentTimeEl.textContent = fmt(audio.currentTime);
+    durationEl.textContent = fmt(audio.duration);
+  });
+
+  progressBar.addEventListener('click',(e)=>{
+    if(!audio.duration) return;
+    const r = progressBar.getBoundingClientRect();
+    audio.currentTime = ((e.clientX-r.left)/r.width)*audio.duration;
+  });
+
+  volSlider.addEventListener('input',()=>{ audio.volume=volSlider.value/100; volPct.textContent=volSlider.value+'%'; });
+  audio.volume = 0.8;
+
+  function addFiles(files){
+    Array.from(files).forEach(f=>{
+      if(!f.type.startsWith('audio/')) return;
+      const url = URL.createObjectURL(f);
+      const name = f.name.replace(/\.[^.]+$/,'');
+      playlist.push({name, url, dur:'--:--'});
+      // Get duration async
+      const tmp = new Audio(url);
+      const i = playlist.length-1;
+      tmp.addEventListener('loadedmetadata',()=>{ playlist[i].dur=fmt(tmp.duration); renderPlaylist(); });
+    });
+    renderPlaylist();
+    if(currentIdx<0) loadTrack(0);
+  }
+
+  function renderPlaylist(){
+    plEl.innerHTML='';
+    playlist.forEach((t,i)=>{
+      const li=document.createElement('li');
+      if(i===currentIdx) li.classList.add('active');
+      li.innerHTML=`<span class="pl-num">${i+1}</span><span class="pl-name">${t.name}</span><span class="pl-dur">${t.dur}</span><span class="pl-del" data-i="${i}" title="Eliminar">✕</span>`;
+      li.addEventListener('click',(e)=>{ if(e.target.classList.contains('pl-del')) return; playIdx(i); });
+      li.querySelector('.pl-del').addEventListener('click',(e)=>{
+        e.stopPropagation();
+        URL.revokeObjectURL(playlist[i].url);
+        playlist.splice(i,1);
+        if(currentIdx===i){ pause(); currentIdx=-1; trackName.textContent='Sin pista'; trackSub.textContent='Selecciona una canción'; }
+        else if(currentIdx>i) currentIdx--;
+        renderPlaylist();
+      });
+      plEl.appendChild(li);
+    });
+  }
+
+  function updatePlaylistUI(){ renderPlaylist(); }
+
+  fileInput.addEventListener('change',(e)=>{ addFiles(e.target.files); fileInput.value=''; });
+  uploadZone.addEventListener('dragover',(e)=>{ e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragleave',()=>{ uploadZone.classList.remove('drag-over'); });
+  uploadZone.addEventListener('drop',(e)=>{ e.preventDefault(); uploadZone.classList.remove('drag-over'); addFiles(e.dataTransfer.files); });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  },{ threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
